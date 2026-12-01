@@ -1,77 +1,78 @@
-# API de Bisección
+# Bisection Method API
 
-Este servicio proporciona un endpoint para calcular la raíz de una función utilizando el método de bisección.
+[**English**](README.md) | [Español](README.es.md)
 
-## Endpoint
+> Root finding as a REST service.
 
-**POST** `/api/bisection`
+[![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-### Descripción
+## Overview
 
-Este endpoint recibe los parámetros necesarios para calcular la raíz de una función matemática en un intervalo, utilizando el método de bisección. La solicitud debe enviar un cuerpo en formato JSON que contenga la función, el límite inferior, el límite superior, la tolerancia y las iteraciones máximas.
+A Spring Boot REST API that finds the root of a mathematical function using the **bisection method**. The endpoint validates the function expression, interval, tolerance and maximum number of iterations, and returns the computed root.
 
-### Campos de la solicitud (`BisectionRequest`)
+## Features
 
-#### `function` (String)
-- **Descripción**: La función matemática que se va a evaluar. La variable debe ser `x` y la notación de la función debe usar `pow(x, n)` para exponentes.
-- **Restricciones**: No puede estar vacía.
-- **Ejemplo**: `"pow(x,3) - x - 2"`
+- `POST /api/bisection` endpoint.
+- Validation of lower and upper bounds, tolerance and iteration count.
+- Support for expressions using `x` and `pow(x, n)`.
+- Detailed response with the calculated root.
+- Docker Compose support.
+- Request examples for Java and native clients.
 
-#### `lower` (Double)
-- **Descripción**: El límite inferior del intervalo en el que se buscará la raíz.
-- **Restricciones**: Debe ser un valor numérico entre -1,000,000 y 1,000,000.
-- **Ejemplo**: `1.0`
+## Tech Stack
 
-#### `upper` (Double)
-- **Descripción**: El límite superior del intervalo en el que se buscará la raíz.
-- **Restricciones**: Debe ser un valor numérico entre -1,000,000 y 1,000,000.
-- **Ejemplo**: `2.0`
+- Java
+- Spring Boot
+- REST API
+- Maven
+- Docker
 
-#### `tolerance` (Double)
-- **Descripción**: La tolerancia para la convergencia del algoritmo de bisección.
-- **Restricciones**: Debe ser un valor mayor o igual a `0.0000001`.
-- **Ejemplo**: `0.0001`
+## Getting Started
 
-#### `maxIterations` (Integer)
-- **Descripción**: El número máximo de iteraciones permitidas para encontrar la raíz.
-- **Restricciones**: Debe ser un valor entre `1` y `1000`.
-- **Ejemplo**: `100`
+### Requirements
 
----
+- Java 21
+- Maven
 
-## Ejemplo de solicitud método Java
-
-### Solicitud `POST`
+### Run locally
 
 ```bash
-curl -X POST http://localhost:8080/api/bisection/java \
+./mvnw spring-boot:run
+```
+
+The API runs at `http://localhost:8080`.
+
+### Run with Docker
+
+```bash
+docker compose up --build
+```
+
+### Tests
+
+```bash
+./mvnw test
+```
+
+## Example Request
+
+```bash
+curl -X POST http://localhost:8080/api/bisection \
   -H "Content-Type: application/json" \
-  -d '{
-    "function": "pow(x,3) - x - 2",
-    "lower": 1.0,
-    "upper": 2.0,
-    "tolerance": 0.0001,
-    "maxIterations": 100
-}'
+  -d '{"function":"x^2 - 4","lower":0,"upper":3,"tolerance":0.0001,"maxIterations":100}'
 ```
-```bash
-curl -X POST http://localhost:8080/api/bisection/java -H "Content-Type: application/json" -d "{\"function\":\"pow(x,3) - x - 2\",\"lower\":1.0,\"upper\":2.0,\"tolerance\":0.0001,\"maxIterations\":100}"
-```
-## Ejemplo de solicitud método C (nativo)
 
-### Solicitud `POST`
+Field names may vary; see [`README.es.md`](README.es.md) for the exact request contract.
 
-```bash
-curl -X POST http://localhost:8080/api/bisection/native \
-  -H "Content-Type: application/json" \
-  -d '{
-    "function": "pow(x,3) - x - 2",
-    "lower": 1.0,
-    "upper": 2.0,
-    "tolerance": 0.0001,
-    "maxIterations": 100
-}'
-```
-```bash
-curl -X POST http://localhost:8080/api/bisection/native -H "Content-Type: application/json" -d "{\"function\":\"pow(x,3) - x - 2\",\"lower\":1.0,\"upper\":2.0,\"tolerance\":0.0001,\"maxIterations\":100}"
-```
+## Author
+
+**José Alejandro Loaiza López**
+
+- GitHub: [@jose-alejandro-loaiza-lopez](https://github.com/jose-alejandro-loaiza-lopez)
+- University: Universidad Central del Valle del Cauca (UCEVA)
+
+## License
+
+This project is shared for academic and portfolio purposes. No license file is currently included.
